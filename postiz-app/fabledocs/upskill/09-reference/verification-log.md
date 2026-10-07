@@ -4,6 +4,8 @@ Running log of what was inspected while authoring this curriculum. Every anchor 
 
 Date: 2026-07-10. Environment: Windows 11, repo at `03 Master Projects\masterpostiz\postiz-app`, no `.git` directory of its own (clone without history).
 
+> **Status 2026-10-06:** the workspace has moved to `Desktop\claiufe\masterpostiz\postiz-app` and is now tracked by a git repo rooted at `masterpostiz/` holding one snapshot commit ("Back up Desktop workspace snapshot"); still no upstream history, so `git log`/`git blame` tell you nothing about upstream authorship. Product source is unchanged from authoring: a static re-check confirmed `version.txt` = `v1.47.0`, `next` 16.2.1 / `react` 19.2.4 / `prisma` 6.5.0, 34 `*.provider.ts` files under `integrations/social/`, still zero `*.spec`/`*.test` files and no `nx.json`, and all ten defects below still at the cited lines (only drift found curriculum-wide: one `permissions.ability.ts` anchor ran past the 7-line file and was corrected). Nothing was executed.
+
 ## Files fully read
 
 | File | Why |
@@ -58,7 +60,7 @@ Date: 2026-07-10. Environment: Windows 11, repo at `03 Master Projects\masterpos
 | `ls` / `find` over `apps/*/src`, `libraries/*/src` | File inventory used throughout |
 | `find . -name "*.spec.ts(x)" -not -path node_modules` | **Zero test files found in the entire repo** |
 | `git rev-parse --is-inside-work-tree` inside `postiz-app` | `true` but **no `.git` in postiz-app itself** — it sits inside an unrelated outer repo; treat as history-less clone |
-| `grep fixedEncryption` across repo | Used by oauth service, org repository, third-party repo, 3 providers — **not** by `integration.repository.ts` (social access tokens stored unencrypted) |
+| `grep fixedEncryption` across repo | `fixedEncryption` used by oauth service, org repository, third-party repo, `codes.service.ts`, and `no.auth.integrations.controller.ts` (custom-instance details, L230–L232); `fixedDecryption` by 3 providers (bluesky, lemmy, listmonk) — **not** by `integration.repository.ts`, whose `createOrUpdateIntegration` writes `token`/`refreshToken` as passed (L254–L258, L286–L287, L317–L318; social access tokens stored unencrypted) |
 | `grep -n ThrottlerModule` in `app.module.ts` | L35–39: 90 requests/hour default |
 | `wc -l` on ~20 key files | Sizes recorded before reading |
 
@@ -72,7 +74,7 @@ Date: 2026-07-10. Environment: Windows 11, repo at `03 Master Projects\masterpos
 
 ## Confirmed-by-reading defects (used as teaching seams; each verified against the exact lines cited)
 
-1. `editTag` updates `where: { id }` without `orgId` — cross-org write possible. `posts.repository.ts` L804–814 (contrast `deleteTag` L816–826 which scopes correctly).
+1. `editTag` updates `where: { id }` without `orgId` — cross-org write possible. `posts.repository.ts` L804–814 (contrast `deleteTag` L816–826 which scopes correctly). Reachable via `PUT /posts/tags/:id` (`posts.controller.ts` L94–100 → `posts.service.ts` L1032–1033), which passes `org.id` that the repository then ignores.
 2. `createPopularPosts` inserts the literal strings `'category'`, `'topic'`, `'content'`, `'hook'` instead of the argument values. `posts.repository.ts` L728–742.
 3. `createOrUpdatePost` performs upserts, tag rewrites, and group soft-deletes with **no transaction**. `posts.repository.ts` L488–631.
 4. `PostsController.createPost` takes `@Body() rawBody: any` and `console.log`s the full body. `posts.controller.ts` L170–179.

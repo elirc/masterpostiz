@@ -28,4 +28,4 @@ Answer with a **concrete example + a trade-off + a failure mode**, never just a 
 - [06-behavioral-star-stories.md](06-behavioral-star-stories.md) — 10 STAR worksheets sourced from module-06 work.
 - [07-two-week-cram-plan.md](07-two-week-cram-plan.md) — day-by-day.
 
-Count: 40+ question cards across 01–03 plus the design walkthrough and debugging rounds. Start with the [cram plan](07-two-week-cram-plan.md) if time is short.
+Count: 41 question cards across 01–03 (14 + 12 + 15) plus the design walkthrough and debugging rounds. Start with the [cram plan](07-two-week-cram-plan.md) if time is short.

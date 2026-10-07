@@ -62,7 +62,7 @@ Interview story: small, but pairs with J8 as "guard hygiene".
 Difficulty: Medium — 2-3 h. Skills: Nest decorators, guards.
 Story: `request.path.indexOf('/auth') > -1` also matches `/oauth/...` and any future route containing the substring — a fragile allow-list.
 Anchors: [permissions.guard.ts L24-L31](../../../apps/backend/src/services/auth/permissions/permissions.guard.ts#L22-L64).
-Plan: introduce `@SkipPolicies()` metadata + `Reflector` check, mirroring how `CheckPolicies` already works ([permissions.ability.ts](../../../apps/backend/src/services/auth/permissions/permissions.ability.ts#L1-L8)); annotate the three intended controllers.
+Plan: introduce `@SkipPolicies()` metadata + `Reflector` check, mirroring how `CheckPolicies` already works ([permissions.ability.ts](../../../apps/backend/src/services/auth/permissions/permissions.ability.ts#L1-L7)); annotate the three intended controllers.
 What could go wrong: missing one bypassed route = lockout; enumerate current matches first (grep controllers for paths containing `auth`, `social-connect`, `provider`).
 Interview story: "replaced string matching with declarative metadata — fail-closed authorization."
 

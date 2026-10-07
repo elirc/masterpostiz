@@ -2,6 +2,8 @@
 
 Confidence: **Confirmed** = verified against the exact cited lines while authoring. **Investigate** = plausible from reading, not proven. Fix effort maps to a ticket/project in module 06.
 
+> **Status 2026-10-06:** re-checked statically against the snapshot commit (product source unchanged since authoring). R1 still holds — `Integration.token`/`refreshToken` are plain `String` columns (schema L322, L325) and `integration.repository.ts` writes them as passed with no `fixedEncryption`. R3 still holds — `editTag` (L804–L814) filters `where: { id }` only, while `deleteTag` (L816–L826) adds `orgId`; the route `PUT /posts/tags/:id` reaches it. R6, R10, R16 and the line anchors for R4/R9/R17 were also re-confirmed. No row has been fixed upstream in this copy; none was reported to maintainers.
+
 | ID | Risk | Evidence (anchor) | Impact | Likelihood | Suggested test | Suggested fix | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 | Social OAuth tokens stored plaintext | [schema L322-L325](../../../libraries/nestjs-libraries/src/database/prisma/schema.prisma#L314-L356); no encryption in [integration.repository.ts](../../../libraries/nestjs-libraries/src/database/prisma/integrations/integration.repository.ts) | Critical — DB leak = account takeover across all channels | Med | integration test: no plaintext token column after backfill | encrypt with `fixedEncryption`/AEAD (S1/M12) | Confirmed |

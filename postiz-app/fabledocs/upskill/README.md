@@ -52,5 +52,5 @@ Interviews for mid-level roles are testing exactly the second and third question
 | [05-quality-engineering/](05-quality-engineering/README.md) | Testing strategy for an untested repo, debugging, performance, security, ops |
 | [06-contribution-practice/](06-contribution-practice/README.md) | 18 junior tickets, 12 mid tickets, 6 senior projects, refactor katas |
 | [07-career-and-collaboration/](07-career-and-collaboration/README.md) | Review mindset, PRs/RFCs, maintainer communication |
-| [08-interview-prep/](08-interview-prep/README.md) | 50+ question cards (mostly repo-anchored), system design walkthrough, debugging rounds, STAR stories, cram plan |
+| [08-interview-prep/](08-interview-prep/README.md) | 41 question cards (14 JS/TS/Node + 12 frontend + 15 API/data, mostly repo-anchored), system design walkthrough, debugging rounds, STAR stories, cram plan |
 | [09-reference/](09-reference/command-cheatsheet.md) | Commands, risk register, rubrics, verification log |
